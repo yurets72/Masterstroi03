@@ -37,7 +37,6 @@ export function LeadModal() {
           formType={formType}
           message={message}
           buttonLabel={buttonLabel ?? 'Получить расчёт'}
-          onSubmitted={close}
         />
       </div>
     </div>

@@ -64,7 +64,6 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
             formType={state.formType}
             message={state.message}
             buttonLabel={state.buttonLabel ?? 'Получить расчёт'}
-            onSubmitted={close}
           />
         </div>
       </div>

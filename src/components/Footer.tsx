@@ -1,11 +1,8 @@
-import { useSuccessModal } from '@/lib/leads';
 import { LeadForm } from '@/lib/leads';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { PrivacyModal } from '@/components/PrivacyModal';
 
 export function Footer() {
-  const { modal, show } = useSuccessModal();
-
   return (
     <footer id="contacts" className="bg-graphite-900 text-graphite-300">
       {/* Финальный призыв */}
@@ -27,7 +24,6 @@ export function Footer() {
               compact
               namePlaceholder="Ваше имя"
               buttonLabel="Перезвоните мне за 10 минут"
-              onSubmitted={show}
             />
           </div>
         </div>
@@ -102,7 +98,6 @@ export function Footer() {
           <PrivacyModal />
         </div>
       </div>
-      {modal}
     </footer>
   );
 }

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { useSuccessModal } from '@/lib/leads';
 import { LeadForm } from '@/lib/leads';
 import { Calculator, Info } from 'lucide-react';
 
@@ -30,7 +29,6 @@ export function Quiz() {
   const [area, setArea] = useState(85);
   const [land, setLand] = useState<'have' | 'help'>('have');
   const [mortgage, setMortgage] = useState<Mortgage>('dv');
-  const { modal, show } = useSuccessModal();
 
   const { totalPrice, monthly } = useMemo(() => {
     const basePerM2 = tech === 'brus' ? 58_000 : 62_000;
@@ -205,7 +203,6 @@ export function Quiz() {
                   }, стоимость ≈ ${formatMoney(totalPrice)}`}
                   buttonLabel="Получить расчет и подборку проектов в WhatsApp / Telegram"
                   namePlaceholder="Имя"
-                  onSubmitted={show}
                 />
               </div>
               <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-pine-200">
@@ -217,7 +214,6 @@ export function Quiz() {
           </div>
         </div>
       </div>
-      {modal}
     </section>
   );
 }
